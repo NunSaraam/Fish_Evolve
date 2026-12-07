@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피쉬 이볼브 (Fish Evolve)</title>
+<meta name="description" content="피쉬 이볼브는 탄막을 피해 모은 골드로 물고기를 20단계 괴수로 키우는 세로형 슈팅 게임입니다. 지금 웹에서 바로 플레이해 보세요.">
+<link rel="icon" href="images/icon.png">
+<style>
+@font-face {
+  font-family: "Paperlogy";
+  src: url("fonts/paperlogy-medium.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --main: #0B3A70;
+  --cyan: #4FD0E8;
+  --coral: #FF6F91;
+  --sand: #D9BC7E;
+  --gold: #FFD34D;
+  --text: #FFFFFF;
+  --bar: 76px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Paperlogy", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--text);
+  background: #061E3D;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+img { display: block; max-width: 100%; }
+
+/* 한 화면에 한 섹션. 아래로 갈수록 바다가 깊어집니다 */
+section {
+  min-height: 100vh;
+  min-height: 100svh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px calc(var(--bar) + 32px);
+}
+#hero     { background: #1B6FB0; }
+#intro    { background: #155D9A; }
+#features { background: #114E86; }
+#screens  { background: var(--main); }
+#flow     { background: #09305E; }
+#roadmap  { background: #07284F; }
+#faq      { background: #061E3D; }
+
+.wrap { width: 100%; max-width: 1080px; }
+h1, h2, h3 { font-weight: 800; line-height: 1.3; }
+h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 28px; }
+h3 { font-size: 21px; margin-bottom: 8px; }
+p  { font-size: 17px; }
+
+/* 굵은 외곽선, 둥근 모서리 */
+.frame {
+  border: 4px solid var(--text);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--main);
+}
+
+/* 첫 화면 */
+#hero .wrap { text-align: center; }
+#hero .icon { width: 168px; margin: 0 auto 24px; border-radius: 40px; border: 4px solid var(--text); }
+#hero h1 { font-size: clamp(36px, 7vw, 64px); }
+#hero .catch { font-size: clamp(24px, 4vw, 34px); margin-top: 12px; }
+#hero .sub { font-size: 18px; color: var(--cyan); margin-top: 4px; }
+#hero .lead { max-width: 600px; margin: 28px auto 0; }
+
+/* 소개 */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.phone { max-width: 300px; margin: 0 auto; }
+#intro ul { list-style: none; }
+#intro li { font-size: 21px; padding: 18px 0; border-bottom: 2px solid rgba(255,255,255,.25); }
+#intro li:last-child { border-bottom: 0; }
+
+/* 특징 */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { border: 4px solid var(--text); border-radius: 24px; padding: 28px 24px; background: rgba(0,0,0,.12); }
+.card .no { font-size: 15px; color: var(--cyan); margin-bottom: 6px; }
+
+/* 게임 화면 */
+#screens .split { grid-template-columns: 300px 1fr; }
+#screens .lineup { margin-bottom: 24px; }
+
+/* 한 판의 흐름 */
+#flow .top { margin-bottom: 32px; max-width: 680px; }
+#flow .split { grid-template-columns: 1fr 1.2fr; gap: 40px; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.shots .frame { border-radius: 20px; }
+.steps { list-style: none; }
+.steps li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 16px 0; }
+.steps .n {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 4px solid var(--text);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 800;
+}
+.steps .when { font-size: 15px; color: var(--cyan); }
+
+/* 로드맵 */
+.table-box { border: 4px solid var(--text); border-radius: 24px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 2px solid rgba(255,255,255,.2); }
+th { background: rgba(255,255,255,.1); font-weight: 800; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 800; white-space: nowrap; }
+blockquote { margin-top: 28px; padding-left: 20px; border-left: 4px solid var(--text); font-size: 17px; }
+
+/* 자주 묻는 질문 */
+details { border: 3px solid var(--text); border-radius: 20px; margin-bottom: 12px; padding: 0 22px; }
+summary { cursor: pointer; font-size: 18px; font-weight: 800; padding: 16px 0; list-style: none; position: relative; padding-right: 32px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 0; top: 12px; font-size: 26px; }
+details[open] summary::after { content: "−"; }
+details p { padding-bottom: 18px; }
+.note { margin-top: 28px; }
+.legal { margin-top: 20px; font-size: 14px; opacity: .8; }
+.legal a { color: var(--text); margin-right: 16px; }
+
+/* 하단 고정 바: 왼쪽 게임 이름, 오른쪽 버튼 하나 */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  height: var(--bar);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+  background: #041631;
+  border-top: 3px solid var(--text);
+}
+.bar .name { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 800; }
+.bar .name img { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--text); }
+.play {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--main);
+  font-family: inherit; font-size: 18px; font-weight: 800;
+  text-decoration: none;
+  padding: 12px 28px;
+  border: 4px solid var(--main);
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px var(--gold);
+}
+.play:hover { transform: translateY(-2px); }
+
+/* 모바일: 스냅을 풀고 자연스럽게 스크롤 */
+@media (max-width: 820px) {
+  html { scroll-snap-type: none; }
+  section { min-height: auto; padding: 64px 20px; }
+  section:last-of-type { padding-bottom: calc(var(--bar) + 40px); }
+  .split, #screens .split, #flow .split { grid-template-columns: 1fr; gap: 32px; }
+  .cards { grid-template-columns: 1fr; }
+  .phone { max-width: 240px; }
+  #screens .phone { order: 2; }
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tr { border-bottom: 2px solid rgba(255,255,255,.3); padding: 12px 0; }
+  tr:last-child { border-bottom: 0; }
+  td { border: 0; padding: 4px 16px; }
+  td::before { content: attr(data-label) " · "; opacity: .7; font-weight: 500; }
+  td:first-child::before { content: ""; }
+  td:first-child { font-size: 18px; }
+  .bar { padding: 0 14px; }
+  .bar .name span { font-size: 15px; }
+  .play { font-size: 16px; padding: 10px 18px; }
+}
+</style>
+</head>
+<body>
+
+<section id="hero">
+  <div class="wrap">
+    <img class="icon" src="images/icon.png" alt="코스믹 고래 아이콘">
+    <h1>피쉬 이볼브</h1>
+    <p class="catch">피하고, 모으고, 진화하라.</p>
+    <p class="sub">쏟아지는 탄막 속 심해어 성장 슈팅</p>
+    <p class="lead">피쉬 이볼브는 탄막을 피해 모은 골드로 물고기를 20단계 괴수로 키우는 세로형 슈팅 게임입니다. 지금 웹에서 바로 플레이해 보세요.</p>
+  </div>
+</section>
+
+<section id="intro">
+  <div class="wrap split">
+    <div class="phone frame"><img src="images/stage.jpg" alt="스테이지 모드 플레이 화면"></div>
+    <ul>
+      <li>가상 스틱으로 탄막을 피하면 공격은 자동으로 나갑니다.</li>
+      <li>적을 쓰러뜨려 모은 골드로 물고기를 확률 강화합니다.</li>
+      <li>플랑크톤에서 코스믹 고래까지, 20단계 진화에 도전하세요.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>특징</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>조작은 둘, 공격은 자동</h3>
+        <p>스틱으로 피하고, 위급할 땐 버튼을 누른 채 잠수해 무적. 공격은 알아서 나갑니다.</p>
+      </div>
+      <div class="card">
+        <h3>두근거리는 확률 강화</h3>
+        <p>실패하면 다음 확률이 오르고, 연안·심해·환상종 체크포인트가 성장을 지켜 줍니다.</p>
+      </div>
+      <div class="card">
+        <h3>20단계, 전부 다른 공격</h3>
+        <p>단발 기포탄에서 레이저, 촉수 채찍, 블랙홀까지. 진화할 때마다 공격이 바뀝니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>게임 화면</h2>
+    <div class="split">
+      <div class="phone frame"><img src="images/screen.png" alt="한 판의 모습: 탄막을 피하며 적과 싸우는 화면"></div>
+      <div>
+        <div class="frame lineup"><img src="images/characters.png" alt="Lv.1 플랑크톤, Lv.6 쏠배감펭, Lv.13 둔클레오스테우스, Lv.20 코스믹 고래"></div>
+        <h3>플랑크톤에서 코스믹 고래까지</h3>
+        <p>연안에서 심해, 환상종으로 서식지가 바뀔 때마다 모습과 공격 방식이 크게 달라집니다. 왼쪽은 한 판의 모습입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <h2>한 판의 흐름</h2>
+    <p class="top">로비에서 고르는 서바이벌 모드의 한 판입니다. 정해진 시간 없이 하트 3칸을 모두 잃을 때까지 이어집니다.</p>
+    <div class="split">
+      <div class="shots">
+        <div class="frame"><img src="images/flow1.jpg" alt="적에게 포위된 서바이벌 화면"></div>
+        <div class="frame"><img src="images/flow2.jpg" alt="레벨업 강화 선택 화면"></div>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><div><h3>포위된다</h3><p>30초, 적 14마리가 사방에서 몰려옵니다.</p><p class="when">30초</p></div></li>
+        <li><span class="n">2</span><div><h3>고른다</h3><p>레벨업하면 멈추고 강화 셋 중 하나를 고릅니다.</p><p class="when">레벨업할 때마다</p></div></li>
+        <li><span class="n">3</span><div><h3>버틴다</h3><p>부채꼴 탄막을 잠수로 피하며 버팁니다.</p><p class="when">90초부터</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <h2>로드맵</h2>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>단계</th><th>결과물</th><th>확인 기준</th><th>페이지에 쓰는 말</th></tr></thead>
+        <tbody>
+          <tr><td>지금</td><td data-label="결과물">웹 프로토타입. 스테이지 모드와 서바이벌 모드, 게스트 로그인, 최고 기록 저장, 보상형·전면 광고(수업용 테스트 광고)</td><td data-label="확인 기준">PC와 휴대폰 브라우저에서 한 판을 끝까지 하고 기록이 저장됨</td><td data-label="페이지에 쓰는 말">지금 웹에서 플레이 가능</td></tr>
+          <tr><td>다음</td><td data-label="결과물">게임 안 상품 구매(수업용 테스트 결제), 플레이 기록 수집, 서바이벌 광고 보고 이어하기 1회, 서바이벌 난이도 조정</td><td data-label="확인 기준">결과 화면에서 상품을 사면 골드가 들어옴. 처음 하는 사람이 서바이벌을 1분 이상 버팀</td><td data-label="페이지에 쓰는 말">2026년 12월 업데이트 예정</td></tr>
+          <tr><td>출시</td><td data-label="결과물">정식 출시</td><td data-label="확인 기준">아직 정하지 않음</td><td data-label="페이지에 쓰는 말">미정</td></tr>
+          <tr><td>이후</td><td data-label="결과물">아직 정하지 않음</td><td data-label="확인 기준">아직 정하지 않음</td><td data-label="페이지에 쓰는 말">미정</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <blockquote>학생이 수업에서 만들고 있는 게임입니다. 피하는 재미와 키우는 재미가 한 판 안에서 이어지는지 확인하고 싶습니다.</blockquote>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>어떤 게임인가요?</summary><p>세로 화면 탄막 슈팅에 성장 요소를 더한 게임입니다. 한 판 동안 모은 골드로 로비에서 물고기를 강화합니다. 서바이벌 모드를 고르면 판 안에서 레벨업하며 끝없이 몰려오는 적을 버팁니다.</p></details>
+    <details><summary>한 판은 언제 끝나나요?</summary><p>하트 3칸을 모두 잃으면 끝납니다. 스테이지 모드에서는 하트가 회복되지 않고, 모은 골드는 정산되어 남습니다.</p></details>
+    <details><summary>죽으면 강화한 단계는 어떻게 되나요?</summary><p>1단계로 돌아가지만, 심해(Lv.6)나 환상종(Lv.13)에 도달한 적이 있으면 그 단계부터 다시 시작합니다.</p></details>
+    <details><summary>어디서 할 수 있나요?</summary><p>설치 없이 PC와 휴대폰 웹 브라우저에서 바로 무료로 플레이할 수 있습니다.</p></details>
+    <details><summary>언제 해 볼 수 있나요?</summary><p>지금 바로 웹에서 해 볼 수 있습니다. 정식 출시일은 아직 정하지 않았습니다.</p></details>
+    <details><summary>가격은 얼마인가요?</summary><p>무료입니다. 판이 끝난 뒤 광고가 나오고, 게임 안 상품 구매는 준비 중입니다.</p></details>
+    <p class="note">PC와 휴대폰 브라우저에서 설치 없이 무료로 할 수 있습니다. 처음 열 때는 불러오는 데 시간이 조금 걸립니다.</p>
+    <p class="legal">
+      <a href="https://dramatic-bag-622.notion.site/42a3b910d8528065b7deff9979f8c95f" target="_blank" rel="noopener">개인정보 처리방침</a>
+      <a href="https://dramatic-bag-622.notion.site/42a3b910d85280f7ba40f4ec0b86c444" target="_blank" rel="noopener">이용약관</a>
+    </p>
+  </div>
+</section>
+
+<div class="bar">
+  <div class="name"><img src="images/icon.png" alt=""><span>피쉬 이볼브</span></div>
+  <a class="play" href="https://network-programming-middle-project.2025137064.workers.dev/" target="_blank" rel="noopener">▶ 지금 플레이하기</a>
+</div>
+
+</body>
+</html>
